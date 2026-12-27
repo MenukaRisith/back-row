@@ -1,5 +1,5 @@
 import { api, day, dayKey, hour, html, poster, render, runtime, time, wideArt } from '../lib.js';
-import { tryHall } from '../hall.js';
+import { tryHall } from '../try-hall.js';
 
 const PARTS = [['Any time', 0, 24], ['Morning', 0, 12], ['Afternoon', 12, 17], ['Evening', 17, 21], ['Night', 21, 24]];
 
@@ -79,7 +79,7 @@ export async function homePage({ session }) {
         <h2>${movie.title}</h2>
         <p>${movie.genre}, ${runtime(movie.duration)}, in ${movie.language}</p>
         <div class="now-times">${next.map((showtime, i) => html`
-          <a class="${i ? 'button quiet' : 'button'}" href="/seats/${showtime.id}">${i === 0 && 'Book '}${day(showtime.starts_at)} ${time(showtime.starts_at)}</a>`)}</div>`);
+          <a class="${i ? 'button quiet' : 'button'}" href="/seats/${showtime.id}">${i ? day(showtime.starts_at) : `Book ${day(showtime.starts_at).replace(/^To/, 'to')}`} ${time(showtime.starts_at)}</a>`)}</div>`);
       flat.src = wideArt(movie);
       hall?.showFilm(wideArt(movie));
     };

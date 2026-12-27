@@ -1,6 +1,6 @@
 import { isVip, MAX_SEATS, ROWS, seatPrice, SEATS_PER_ROW, totalPrice } from '/shared/pricing.js';
 import { api, day, html, notify, render, rupees, time, wideArt } from '../lib.js';
-import { tryHall } from '../hall.js';
+import { tryHall } from '../try-hall.js';
 import { go } from '../main.js';
 
 const REFRESH = 8000;

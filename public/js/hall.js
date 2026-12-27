@@ -148,9 +148,9 @@ export function createHall(canvas, { onPick, homeView = 'overview' } = {}) {
   function look(view = homeView) {
     sitting = view !== 'overview';
     if (view === 'overview') {
-      const pull = camera.aspect < 1.2 ? 4 : 0;
-      goal.position.set(0, 9.6 + pull, 15.5 + pull);
-      goal.target.set(0, 0.9, 1.6);
+      const pull = camera.aspect < 0.95 ? 3 : 0;
+      goal.position.set(0, 8.2 + pull, 13.2 + pull);
+      goal.target.set(0, 1.1, 0.4);
     } else if (view === 'film') {
       goal.position.set(0, 4.3, 9.8);
       goal.target.set(0, 3.7, SCREEN.z);
@@ -263,15 +263,4 @@ export function createHall(canvas, { onPick, homeView = 'overview' } = {}) {
       renderer.forceContextLoss();
     },
   };
-}
-
-// The site has to work without 3D, so a failure here leaves the flat picture showing.
-export async function tryHall(canvas, options) {
-  try {
-    const hall = createHall(canvas, options);
-    canvas.parentElement.classList.add('has-3d');
-    return hall;
-  } catch {
-    return { showFilm() {}, paintSeats() {}, look() {}, close() {} };
-  }
 }
