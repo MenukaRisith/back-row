@@ -1,0 +1,21 @@
+{
+  "name": "back-row",
+  "version": "1.0.0",
+  "description": "Movie ticket booking where you see the screen from your seat before you pay",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "art": "node tools/draw-art.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.188.0"
+  }
+}
