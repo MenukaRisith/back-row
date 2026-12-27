@@ -7,7 +7,7 @@ const WALK = 0.3; // how much of the scroll is spent walking to the screen; the 
 const CLOSES = 24 * 60;
 
 const card = (movie, showtimes) => html`
-  <li style="view-transition-name:film-${movie.id}"><a class="film" href="/movie/${movie.id}" data-id="${movie.id}">
+  <li style="--name:film-${movie.id}"><a class="film" href="/movie/${movie.id}" data-id="${movie.id}">
     ${poster(movie)}
     <span class="film-facts"><b>${movie.genre}</b><span>${runtime(movie.duration)}</span></span>
     <span class="film-next">${showtimes.length ? `${day(showtimes[0].starts_at)}, ${time(showtimes[0].starts_at)}` : 'No showings yet'}</span>

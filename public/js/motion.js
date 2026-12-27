@@ -45,8 +45,7 @@ export function playPictures(root, films) {
     playing.get(card)?.();
     playing.delete(card);
     const canvas = card.querySelector('canvas');
-    canvas?.classList.remove('playing');
-    setTimeout(() => canvas?.remove(), 300);
+    canvas?.remove();
   };
   const on = (event) => { const card = event.target.closest('[data-id]'); if (card) start(card); };
   const off = (event) => { const card = event.target.closest('[data-id]'); if (card && !card.contains(event.relatedTarget)) stop(card); };

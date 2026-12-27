@@ -91,7 +91,9 @@ main:is(.home, .seats, .movie) + .foot { margin-top: 0; }
 ::view-transition-group(film-art) { animation-duration: .9s; }
 /* The poster grows into the film as one solid picture, without a double image. */
 ::view-transition-old(film-art), ::view-transition-new(film-art) { height: 100%; object-fit: cover; animation: none; mix-blend-mode: normal; }
-::view-transition-old(film-art):not(:only-child) { opacity: 0; }
+::view-transition-old(film-art) { opacity: 0; }
+::view-transition-old(film-art):only-child { opacity: 1; }
+[data-move='sort'] .films li { view-transition-name: var(--name); }
 [data-move='sort']::view-transition-old(root) { animation: none; opacity: 0; }
 [data-move='sort']::view-transition-new(root) { animation: none; }
 
