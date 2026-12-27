@@ -1,5 +1,5 @@
 import { isVip, MAX_SEATS, ROWS, seatPrice, SEATS_PER_ROW, totalPrice } from '/shared/pricing.js';
-import { api, day, html, notify, render, rupees, time, wideArt } from '../lib.js';
+import { api, calm, day, html, notify, render, rupees, time, wideArt } from '../lib.js';
 import { tryHall } from '../try-hall.js';
 import { go } from '../main.js';
 
@@ -124,6 +124,17 @@ export async function seatsPage({ id, session }) {
       if ('review' in button.dataset) review();
     });
 
+    // The house lights fade and you are left looking at the film from your seat.
+    async function lightsDown() {
+      if (!hall || hall.flat || calm.matches) return;
+      page.querySelector('.booking').classList.add('lights-down');
+      page.querySelector('.view').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      sit([...chosen.keys()][0]);
+      viewName.textContent = 'Enjoy the film';
+      hall.dim();
+      await new Promise((done) => { setTimeout(done, 2200); });
+    }
+
     function review() {
       if (!session.user) {
         notify('Log in to finish. Your seats stay chosen.');
@@ -152,6 +163,7 @@ export async function seatsPage({ id, session }) {
         const { booking } = await api('/bookings', { method: 'POST', body: { showtimeId: showtime.id, tickets: tickets() } });
         sessionStorage.removeItem(saveKey);
         dialog.close();
+        await lightsDown();
         go(`/ticket/${booking.code}?new`, { replace: true });
       } catch (error) {
         if (error.data?.taken) { dialog.close(); losing(error.data.taken); return; }
@@ -165,7 +177,7 @@ export async function seatsPage({ id, session }) {
     sit();
     tryHall(page.querySelector('canvas'), { onPick: toggle }).then((made) => {
       hall = made;
-      hall.showFilm(wideArt(movie));
+      hall.showFilm(movie);
       draw();
       sit([...chosen.keys()].at(-1));
     });

@@ -1,6 +1,6 @@
 # Back Row
 
-Movie ticket booking for an invented cinema in Colombo. Pick a seat and you sit down in it: the page flies you into a 3D hall and shows the screen from exactly there, before you pay.
+Movie ticket booking for an invented cinema in Colombo. Pick a seat and you sit down in it: the page flies you into a 3D hall, where the film is playing, and shows the screen from exactly there, before you pay.
 
 PULZ’27, ../CodeFlow Web Development. Menuka Risith Rupalal, Grade 13, Kekirawa Central College.
 
@@ -59,13 +59,18 @@ src/seed.js          test accounts, films, and a rolling week of showings
 src/routes/          auth, movies, bookings, admin
 shared/pricing.js    seat and price rules, used by the server and the browser
 public/js/main.js    page routing in the browser
-public/js/hall.js    the 3D hall
+public/js/films.js   plays the drawn films by moving their layers
+public/js/hall.js    the 3D hall: room, curtains, light and camera
+public/js/film-screen.js  shows a film on the 3D screen
+public/js/motion.js  scroll, tilt and hover effects
 public/js/views/     one file for each page
-tools/draw-art.js    draws the film artwork as SVG
+tools/draw-art.js    draws the film artwork as SVG, whole and in layers
 test/api.test.js     API tests
 ```
 
 Node.js and Express serve a JSON API and the static files. SQLite stores the data, through the module built into Node.js. The browser side is plain JavaScript modules, so there is no build step.
+
+Each film is a list of drawn layers with rules for how they move (`public/art/*.json`). `layerPositions()` works out where every layer is at a given moment. On the 3D screen the layers are textures that stay on the graphics card, because copying a finished picture there for every frame took about 40 ms and made scrolling stutter. Animations are turned off for visitors who ask their device for less motion, and the site works without 3D.
 
 ## Database
 

@@ -1,5 +1,6 @@
 import { ROWS, SEATS_PER_ROW } from '/shared/pricing.js';
-import { api, day, dayKey, html, render, rupees, runtime, time, wideArt } from '../lib.js';
+import { playOn } from '../films.js';
+import { api, day, dayKey, html, render, rising, rupees, runtime, time, wideArt } from '../lib.js';
 
 const CAPACITY = ROWS.length * SEATS_PER_ROW;
 
@@ -8,13 +9,11 @@ export async function moviePage({ id }) {
   const days = Map.groupBy(movie.showtimes, ({ starts_at }) => dayKey(starts_at));
 
   const body = html`
-    <article>
-      <div class="film-top" data-film="${movie.art ?? 'house'}">
-        <img src="${wideArt(movie)}" alt="" width="1600" height="900">
-      </div>
-      <div class="wrap film-body">
-        <div class="film-about">
-          <h1>${movie.title}</h1>
+    <article class="feature">
+      <div class="feature-film"><img src="${wideArt(movie)}" alt="" width="1600" height="900"><canvas width="1600" height="900" aria-hidden="true"></canvas></div>
+      <div class="wrap feature-body">
+        <div class="feature-words">
+          <h1>${rising(movie.title)}</h1>
           <p class="film-line">${movie.genre}, ${runtime(movie.duration)}, in ${movie.language}</p>
           <p class="film-story">${movie.description}</p>
         </div>
@@ -28,12 +27,13 @@ export async function moviePage({ id }) {
     </article>`;
 
   function start(page) {
+    const stop = playOn(page.querySelector('canvas'), movie, 1);
     const list = page.querySelector('.showings');
-    if (!list) return;
-    const show = (key) => render(list, days.get(key).map((showtime) => {
+    if (!list) return stop;
+    const show = (key) => render(list, days.get(key).map((showtime, i) => {
       const left = CAPACITY - showtime.sold;
-      const facts = html`<b>${time(showtime.starts_at)}</b><span>Hall ${showtime.hall}</span><span>from ${rupees(showtime.price)}</span><span class="left">${left ? `${left} seats left` : 'Sold out'}</span>`;
-      return html`<li>${left ? html`<a class="showing" href="/seats/${showtime.id}">${facts}</a>` : html`<span class="showing full">${facts}</span>`}</li>`;
+      const facts = html`<b>${time(showtime.starts_at)}</b><span>Hall ${showtime.hall}</span><span>from ${rupees(showtime.price)}</span><span class="left"><i style="--full:${(showtime.sold / CAPACITY).toFixed(3)}"></i>${left ? `${left} seats left` : 'Sold out'}</span>`;
+      return html`<li style="--i:${i}">${left ? html`<a class="showing" href="/seats/${showtime.id}">${facts}</a>` : html`<span class="showing full">${facts}</span>`}</li>`;
     }));
     show(days.keys().next().value);
     page.querySelector('.days').addEventListener('click', (event) => {
@@ -42,6 +42,7 @@ export async function moviePage({ id }) {
       page.querySelectorAll('[data-day]').forEach((other) => other.setAttribute('aria-pressed', other === button));
       show(button.dataset.day);
     });
+    return stop;
   }
 
   return { name: 'movie', title: movie.title, body, start };

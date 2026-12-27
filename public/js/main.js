@@ -60,6 +60,7 @@ async function show() {
     leave = undefined;
     render(page, result.body);
     page.className = result.name ?? '';
+    document.body.dataset.page = result.name ?? '';
     document.title = result.title ? `${result.title} | Back Row` : 'Back Row';
     drawMenu();
     scrollTo(0, 0);
@@ -79,8 +80,12 @@ document.addEventListener('click', async (event) => {
   const link = event.target.closest('a[href^="/"]');
   if (!link || link.hasAttribute('download') || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
   event.preventDefault();
+  // The next page opens as a circle from where you clicked, like an old film.
+  const { style } = document.documentElement;
+  style.setProperty('--x', `${event.clientX || innerWidth / 2}px`);
+  style.setProperty('--y', `${event.clientY || innerHeight / 2}px`);
   // Lets the poster you clicked grow into the picture on the next page.
-  link.querySelector('.poster img')?.style.setProperty('view-transition-name', 'film-art');
+  link.querySelector('.poster-art')?.style.setProperty('view-transition-name', 'film-art');
   go(link.getAttribute('href'));
 });
 addEventListener('popstate', show);

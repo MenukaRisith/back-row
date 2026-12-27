@@ -1,3 +1,4 @@
+import { tilt } from '../motion.js';
 import { api, day, html, longDay, notify, render, rupees, runtime, time, wideArt } from '../lib.js';
 
 const seatList = (booking) => booking.seats.map(({ seat }) => seat).join(', ');
@@ -65,6 +66,7 @@ export async function ticketPage({ id }) {
   const start = (page) => {
     // Refreshing should show the ticket, not print it again.
     if (fresh) history.replaceState({}, '', location.pathname);
+    tilt(page, '.ticket');
     page.querySelector('[data-save]').addEventListener('click', async ({ currentTarget: button }) => {
       button.disabled = true;
       try {
