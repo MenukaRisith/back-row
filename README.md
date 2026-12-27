@@ -4,7 +4,7 @@ Movie ticket booking for an invented cinema in Colombo. Pick a seat and you sit 
 
 PULZ’27, ../CodeFlow Web Development. Menuka Risith Rupalal, Grade 13, Kekirawa Central College.
 
-- **Live site:** ADD LINK AFTER HOSTING
+- **Live site:** https://back-row.15.235.141.197.sslip.io
 - **Walkthrough video:** ADD LINK AFTER RECORDING
 
 ## Test accounts
@@ -21,6 +21,8 @@ These are public on purpose, for judging. Payments use a sample card and take no
 Needs Node.js 22.13 or newer.
 
 ```
+git clone https://github.com/MenukaRisith/back-row
+cd back-row
 npm install
 npm start
 ```
