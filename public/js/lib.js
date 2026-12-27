@@ -34,6 +34,7 @@ const format = (options) => {
 };
 export const time = format({ hour: 'numeric', minute: '2-digit', hour12: true });
 export const hour = (iso) => Number(format({ hour: '2-digit', hour12: false })(iso)) % 24;
+export const minutes = (iso) => hour(iso) * 60 + Number(format({ minute: '2-digit' })(iso));
 export const dayKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date(iso));
 const weekday = format({ weekday: 'short', day: 'numeric', month: 'short' });
 export const longDay = format({ weekday: 'long', day: 'numeric', month: 'long' });
@@ -56,8 +57,11 @@ export function notify(message) {
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const wideArt = (movie) => (movie.art ? `/art/${movie.art}.svg` : movie.poster);
 
-export const poster = (movie, { eager = false } = {}) => html`
+export const poster = (movie) => html`
   <span class="poster" data-film="${movie.art ?? 'house'}">
-    <img src="${movie.poster}" alt="" width="600" height="900" loading="${eager ? 'eager' : 'lazy'}">
+    <span class="poster-art"><img src="${movie.poster}" alt="" width="600" height="900" loading="lazy"></span>
     <span class="poster-title">${movie.title}</span>
   </span>`;
+
+// Large words that rise into place one after another.
+export const rising = (words) => html`${words.split(' ').map((word, i) => html`<span class="rise"><span style="--i:${i}">${word}</span></span> `)}`;

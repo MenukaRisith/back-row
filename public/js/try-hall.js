@@ -1,4 +1,4 @@
-const noHall = { showFilm() {}, paintSeats() {}, look() {}, close() {} };
+const noHall = { flat: true, showFilm() {}, paintSeats() {}, look() {}, travel() {}, dim() {}, close() {} };
 
 // Booking has to work without 3D. If the library or WebGL is missing, the flat picture stays.
 export async function tryHall(canvas, options) {
