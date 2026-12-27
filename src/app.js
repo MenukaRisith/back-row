@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import compression from 'compression';
 import express from 'express';
 import { loadUser } from './auth.js';
 import { HttpError } from './errors.js';
@@ -23,8 +24,9 @@ export function createApp(db, uploadsDir) {
     next();
   });
 
+  app.use(compression());
   app.use('/shared', express.static(join(root, 'shared')));
-  app.use('/vendor', express.static(join(root, 'node_modules/three/build')));
+  app.use('/vendor', express.static(join(root, 'node_modules/three/build'), { maxAge: '7d' }));
   app.use('/uploads', express.static(uploadsDir, { maxAge: '30d' }));
   app.use(express.static(join(root, 'public')));
 
